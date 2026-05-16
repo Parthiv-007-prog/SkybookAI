@@ -1,0 +1,223 @@
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                    ✈️ SKYBOOK AI - SETUP GUIDE ✈️                        ║
+║                   Complete Flight Booking System                          ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+📋 QUICK START (5 MINUTES)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1: Install XAMPP
+   → Download from: https://www.apachefriends.org
+   → Install to default location (C:\xampp)
+
+STEP 2: Copy Project
+   → Move "SkyBook-AI" folder to: C:\xampp\htdocs\
+   → Final path: C:\xampp\htdocs\SkyBook-AI\
+
+STEP 3: Start Services
+   → Open XAMPP Control Panel
+   → Click "Start" for Apache
+   → Click "Start" for MySQL
+
+STEP 4: Import Database
+   → Open browser → http://localhost/phpmyadmin
+   → Click "New" → Database name: skybook_ai → Create
+   → Select "skybook_ai" database
+   → Click "Import" tab
+   → Choose file: SkyBook-AI/database/skybook.sql
+   → Click "Go" button
+   → ✅ Done! All tables and data imported
+
+STEP 5: Launch Application
+   → Open browser
+   → Go to: http://localhost/SkyBook-AI/index.html
+   → 🎉 You're ready!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔐 DEFAULT LOGIN CREDENTIALS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+USER ACCOUNT:
+   Email:    john@example.com
+   Password: password
+   URL:      http://localhost/SkyBook-AI/login.php
+
+ADMIN ACCOUNT:
+   Email:    admin@skybook.ai
+   Password: password
+   URL:      http://localhost/SkyBook-AI/admin/index.php
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✨ FEATURES INCLUDED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+USER FEATURES:
+   ✅ User Registration & Login
+   ✅ Flight Search (Origin, Destination, Date, Class)
+   ✅ Interactive Seat Map (Click to Select)
+   ✅ AI Seat Recommendations
+   ✅ Meal Preferences (Veg, Non-Veg, Vegan, Jain)
+   ✅ Baggage Options (15kg, 25kg, 32kg)
+   ✅ Coupon Code Validation
+   ✅ Multiple Payment Methods (UPI, Card, Net Banking)
+   ✅ E-Ticket with QR Code
+   ✅ Print / Download Ticket
+   ✅ User Dashboard
+   ✅ Booking History
+   ✅ Cancel Bookings
+   ✅ Notifications
+   ✅ Profile Management
+   ✅ Dark Mode Toggle
+   ✅ AI Chatbot (SkyBot)
+
+ADMIN FEATURES:
+   ✅ Admin Dashboard with Stats
+   ✅ Revenue Charts (Monthly, Daily)
+   ✅ Flight Management (Add/Edit/Delete)
+   ✅ User Management (View/Block/Delete)
+   ✅ Booking Management (View/Cancel)
+   ✅ Analytics & Reports
+   ✅ Popular Destinations
+   ✅ Top Routes
+   ✅ Class Distribution
+
+TECHNICAL FEATURES:
+   ✅ Responsive Design (Mobile, Tablet, Desktop)
+   ✅ SQL Injection Prevention (Prepared Statements)
+   ✅ XSS Prevention (Input Sanitization)
+   ✅ Password Hashing (bcrypt)
+   ✅ Session Management
+   ✅ AJAX Validation
+   ✅ Modern UI (Glassmorphism, Animations)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎁 PRE-LOADED COUPON CODES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   SUMMER20      → 20% off (Min: ₹3,000)
+   FIRST500      → ₹500 off (Min: ₹2,000)
+   INTL15        → 15% off (Min: ₹15,000)
+   WEEKEND1000   → ₹1,000 off (Min: ₹5,000)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📂 PROJECT STRUCTURE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SkyBook-AI/
+├── 🏠 index.html              (Home page)
+├── 🔐 login.php               (User login)
+├── 📝 register.php            (User registration)
+├── 📊 dashboard.php           (User dashboard)
+├── 🔍 search-flight.php       (Flight search)
+├── 💺 seat-booking.php        (Seat selection)
+├── 💳 payment.php             (Payment gateway)
+├── 🎫 ticket.php              (E-ticket)
+├── 🚪 logout.php              (Logout)
+│
+├── admin/
+│   ├── 🔐 index.php           (Admin login)
+│   ├── 📊 admin-dashboard.php (Admin overview)
+│   ├── ✈️ manage-flights.php  (Flight CRUD)
+│   ├── 👥 manage-users.php    (User management)
+│   ├── 📋 bookings.php        (Booking management)
+│   ├── 📈 analytics.php       (Reports & charts)
+│   └── 🚪 admin-logout.php    (Admin logout)
+│
+├── css/
+│   ├── style.css              (Main styles)
+│   └── dashboard.css          (Dashboard styles)
+│
+├── js/
+│   ├── script.js              (Main JavaScript)
+│   └── seat-map.js            (Seat map logic)
+│
+├── includes/
+│   ├── config.php             (Configuration)
+│   ├── db.php                 (Database class)
+│   ├── functions.php          (Helper functions)
+│   ├── validate_coupon.php    (AJAX endpoint)
+│   └── ai_recommend.php       (AI endpoint)
+│
+└── database/
+    └── skybook.sql            (Database schema)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔧 TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❌ Problem: "Database connection failed"
+   ✅ Solution:
+      1. Check MySQL is running in XAMPP
+      2. Verify database name is "skybook_ai"
+      3. Check includes/config.php settings
+
+❌ Problem: "Page not found"
+   ✅ Solution:
+      1. Ensure folder is in C:\xampp\htdocs\SkyBook-AI\
+      2. Check Apache is running
+      3. Use correct URL: http://localhost/SkyBook-AI/
+
+❌ Problem: "Cannot login"
+   ✅ Solution:
+      1. Verify database was imported correctly
+      2. Use default credentials (see above)
+      3. Check browser console for errors
+
+❌ Problem: "Seat map not showing"
+   ✅ Solution:
+      1. Check browser console for JavaScript errors
+      2. Ensure js/seat-map.js is loaded
+      3. Try different browser
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 TESTING WORKFLOW
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Register new user → register.php
+2. Login → login.php
+3. Search flight → index.html (search form)
+4. Select flight → search-flight.php
+5. Choose seats → seat-booking.php
+6. Try AI recommendation → Click "Get AI Recommendation"
+7. Select meal & baggage
+8. Apply coupon code → Try "SUMMER20"
+9. Proceed to payment → payment.php
+10. Complete payment → ticket.php
+11. View dashboard → dashboard.php
+12. Cancel booking (optional)
+13. Logout
+
+ADMIN TESTING:
+1. Login as admin → admin/index.php
+2. View dashboard stats
+3. Add new flight → manage-flights.php
+4. View users → manage-users.php
+5. Check bookings → bookings.php
+6. View analytics → analytics.php
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📞 SUPPORT & INFO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Version:     1.0.0
+Tech Stack:  HTML5, CSS3, JavaScript, PHP, MySQL
+Database:    12 tables with relationships
+Security:    Prepared statements, bcrypt, input sanitization
+UI:          Glassmorphism, animations, responsive design
+
+Built with ❤️ for travelers worldwide
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 ENJOY SKYBOOK AI!
+
+Need help? Check README.md for detailed documentation.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

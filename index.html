@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyBook AI - Smart Flight Booking</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ---- DARK MODE ---- */
+        body.dark-mode { background:#0a0f1e; color:#e0e6ff; }
+        body.dark-mode .navbar { background:rgba(10,15,30,0.97); }
+        body.dark-mode .navbar .nav-links a { color:#e0e6ff; }
+        body.dark-mode .card, body.dark-mode .search-form,
+        body.dark-mode .flight-card, body.dark-mode .dest-card { background:#141b2d; color:#e0e6ff; }
+        body.dark-mode .search-form input,
+        body.dark-mode .search-form select { background:#1e2740; color:#e0e6ff; border-color:#2a3555; }
+        body.dark-mode .section-title { color:#7eb3ff; }
+
+        /* ---- HERO PLANES ANIMATION ---- */
+        .plane-anim { position:absolute; font-size:2rem; animation:flyAcross 12s linear infinite; opacity:0.18; }
+        .plane-anim:nth-child(2) { animation-delay:4s; top:30%; font-size:1.4rem; }
+        .plane-anim:nth-child(3) { animation-delay:8s; top:60%; font-size:1rem; }
+        @keyframes flyAcross { from{left:-5%;} to{left:105%;} }
+
+        /* ---- SECTIONS ---- */
+        .section { padding:5rem 2rem; }
+        .section-title { text-align:center; font-size:2.2rem; font-weight:700; color:#001f3f; margin-bottom:0.5rem; }
+        .section-sub  { text-align:center; color:#666; margin-bottom:3rem; font-size:1.05rem; }
+
+        /* ---- DESTINATIONS ---- */
+        .destinations-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.5rem; max-width:1200px; margin:0 auto; }
+        .dest-card { border-radius:16px; overflow:hidden; box-shadow:0 4px 20px rgba(0,102,255,.1); transition:all .3s; cursor:pointer; background:#fff; }
+        .dest-card:hover { transform:translateY(-8px); box-shadow:0 12px 35px rgba(0,102,255,.2); }
+        .dest-img { height:180px; display:flex; align-items:center; justify-content:center; font-size:5rem; }
+        .dest-info { padding:1.2rem; }
+        .dest-info h3 { font-size:1.2rem; color:#001f3f; margin-bottom:.3rem; }
+        .dest-info .price { color:#0066ff; font-weight:700; font-size:1.1rem; }
+        .dest-info .from { color:#888; font-size:.85rem; }
+
+        /* ---- OFFERS ---- */
+        .offers-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; max-width:1200px; margin:0 auto; }
+        .offer-card { border-radius:16px; padding:2rem; color:#fff; position:relative; overflow:hidden; }
+        .offer-card::before { content:''; position:absolute; top:-30px; right:-30px; width:120px; height:120px; border-radius:50%; background:rgba(255,255,255,.1); }
+        .offer-card.blue  { background:linear-gradient(135deg,#0066ff,#00d4ff); }
+        .offer-card.purple{ background:linear-gradient(135deg,#6f42c1,#e83e8c); }
+        .offer-card.green { background:linear-gradient(135deg,#28a745,#20c997); }
+        .offer-card.orange{ background:linear-gradient(135deg,#fd7e14,#ffc107); }
+        .offer-card h3 { font-size:1.4rem; margin-bottom:.5rem; }
+        .offer-card .code { background:rgba(255,255,255,.25); padding:.4rem 1rem; border-radius:20px; display:inline-block; font-weight:700; letter-spacing:1px; margin-top:1rem; }
+
+        /* ---- STATS ---- */
+        .stats-section { background:linear-gradient(135deg,#001f3f,#003080); color:#fff; padding:4rem 2rem; }
+        .stats-row { display:flex; justify-content:center; gap:4rem; flex-wrap:wrap; max-width:900px; margin:0 auto; }
+        .stat-item { text-align:center; }
+        .stat-item .num { font-size:3rem; font-weight:800; color:#00d4ff; }
+        .stat-item .lbl { color:rgba(255,255,255,.75); font-size:1rem; margin-top:.3rem; }
+
+        /* ---- FEATURES ---- */
+        .features-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:2rem; max-width:1100px; margin:0 auto; }
+        .feature-card { text-align:center; padding:2rem; border-radius:16px; background:#fff; box-shadow:0 4px 20px rgba(0,102,255,.08); transition:all .3s; }
+        .feature-card:hover { transform:translateY(-6px); box-shadow:0 10px 30px rgba(0,102,255,.15); }
+        .feature-card .icon { font-size:3rem; margin-bottom:1rem; }
+        .feature-card h3 { color:#001f3f; margin-bottom:.5rem; }
+        .feature-card p { color:#666; font-size:.9rem; }
+
+        /* ---- CHATBOT ---- */
+        #chatbotToggle { position:fixed; bottom:5rem; right:2rem; background:linear-gradient(135deg,#0066ff,#00d4ff); color:#fff; width:56px; height:56px; border-radius:50%; border:none; font-size:1.6rem; cursor:pointer; box-shadow:0 4px 20px rgba(0,102,255,.4); z-index:998; transition:all .3s; }
+        #chatbotToggle:hover { transform:scale(1.1); }
+        #chatbotWindow { position:fixed; bottom:10rem; right:2rem; width:340px; background:#fff; border-radius:16px; box-shadow:0 8px 40px rgba(0,0,0,.2); z-index:997; display:none; flex-direction:column; overflow:hidden; }
+        #chatbotWindow.open { display:flex; animation:fadeInUp .3s ease; }
+        .chatbot-header { background:linear-gradient(135deg,#0066ff,#00d4ff); color:#fff; padding:1rem 1.2rem; display:flex; justify-content:space-between; align-items:center; }
+        .chatbot-header h4 { margin:0; font-size:1rem; }
+        #chatbotClose { background:none; border:none; color:#fff; font-size:1.3rem; cursor:pointer; }
+        #chatMessages { height:280px; overflow-y:auto; padding:1rem; display:flex; flex-direction:column; gap:.7rem; }
+        .chat-message.user { align-self:flex-end; }
+        .chat-message.bot  { align-self:flex-start; }
+        .chat-bubble { padding:.7rem 1rem; border-radius:12px; max-width:240px; font-size:.9rem; line-height:1.4; }
+        .chat-message.user .chat-bubble { background:#0066ff; color:#fff; border-bottom-right-radius:4px; }
+        .chat-message.bot  .chat-bubble { background:#f0f4ff; color:#333; border-bottom-left-radius:4px; }
+        .chatbot-input { display:flex; border-top:1px solid #eee; }
+        #chatInput { flex:1; border:none; padding:.8rem 1rem; font-size:.9rem; outline:none; }
+        #chatSend { background:#0066ff; color:#fff; border:none; padding:.8rem 1.2rem; cursor:pointer; font-size:1.1rem; }
+
+        /* ---- NAVBAR SCROLL ---- */
+        .navbar.scrolled { box-shadow:0 4px 30px rgba(0,102,255,.15); }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="mainNav">
+    <div class="container">
+        <a href="index.html" class="logo">SkyBook AI</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="search-flight.php">Flights</a></li>
+            <li><a href="#offers">Offers</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="login.php">Login</a></li>
+            <li><a href="register.php" class="btn-primary">Sign Up</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="min-height:90vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;">
+    <div class="plane-anim" style="top:20%;">✈️</div>
+    <div class="plane-anim" style="top:45%;">🛩️</div>
+    <div class="plane-anim" style="top:70%;">✈️</div>
+
+    <div style="position:relative;z-index:2;">
+        <h1 style="font-size:3.8rem;font-weight:800;margin-bottom:1rem;">
+            ✈️ Fly Smarter with <span style="color:#00d4ff;">AI</span>
+        </h1>
+        <p style="font-size:1.3rem;opacity:.95;margin-bottom:2.5rem;">
+            Book flights, choose seats, and travel better — powered by AI recommendations
+        </p>
+
+        <!-- SEARCH FORM -->
+        <form class="search-form" id="flightSearchForm" action="search-flight.php" method="GET" style="text-align:left;">
+            <div class="trip-type">
+                <label><input type="radio" name="trip_type" value="one_way" checked> One Way</label>
+                <label><input type="radio" name="trip_type" value="round_trip"> Round Trip</label>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>🛫 From</label>
+                    <input type="text" id="origin" name="origin" placeholder="City or Airport Code" required autocomplete="off" list="cityListHome">
+                </div>
+                <div class="form-group">
+                    <label>🛬 To</label>
+                    <input type="text" id="destination" name="destination" placeholder="City or Airport Code" required autocomplete="off" list="cityListHome">
+                </div>
+                <div class="form-group">
+                    <label>📅 Departure</label>
+                    <input type="date" id="departure_date" name="departure_date">
+                </div>
+                <div class="form-group" id="returnDateGroup" style="display:none;">
+                    <label>📅 Return</label>
+                    <input type="date" name="return_date">
+                </div>
+                <div class="form-group">
+                    <label>👥 Passengers</label>
+                    <select name="passengers">
+                        <option value="1">1 Adult</option>
+                        <option value="2">2 Adults</option>
+                        <option value="3">3 Adults</option>
+                        <option value="4">4 Adults</option>
+                        <option value="5">5 Adults</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>💺 Class</label>
+                    <select name="class">
+                        <option value="economy">Economy</option>
+                        <option value="business">Business</option>
+                        <option value="first">First Class</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="btn-search">🔍 Search Flights</button>
+        </form>
+
+        <!-- City autocomplete datalist (populated via JS from search-flight.php) -->
+        <datalist id="cityListHome">
+            <option value="New Delhi">DEL</option>
+            <option value="Mumbai">BOM</option>
+            <option value="Bangalore">BLR</option>
+            <option value="Chennai">MAA</option>
+            <option value="Kolkata">CCU</option>
+            <option value="Hyderabad">HYD</option>
+            <option value="Goa">GOI</option>
+            <option value="Ahmedabad">AMD</option>
+            <option value="Dubai">DXB</option>
+            <option value="London">LHR</option>
+            <option value="New York">JFK</option>
+            <option value="Singapore">SIN</option>
+        </datalist>
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+    <div class="stats-row">
+        <div class="stat-item">
+            <div class="num counter" data-target="2500000">0</div>
+            <div class="lbl">Happy Travelers</div>
+        </div>
+        <div class="stat-item">
+            <div class="num counter" data-target="180">0</div>
+            <div class="lbl">Destinations</div>
+        </div>
+        <div class="stat-item">
+            <div class="num counter" data-target="50">0</div>
+            <div class="lbl">Airlines</div>
+        </div>
+        <div class="stat-item">
+            <div class="num counter" data-target="99">0</div>
+            <div class="lbl">% On-Time Rate</div>
+        </div>
+    </div>
+</section>
+
+<!-- POPULAR DESTINATIONS -->
+<section class="section" id="destinations" style="background:#f8f9ff;">
+    <h2 class="section-title">🌍 Popular Destinations</h2>
+    <p class="section-sub">Explore top routes with the best fares</p>
+    <div class="destinations-grid">
+        <div class="dest-card" onclick="quickSearch('New Delhi','Mumbai')">
+            <div class="dest-img" style="background:linear-gradient(135deg,#ff6b6b,#feca57);">🏛️</div>
+            <div class="dest-info">
+                <h3>Mumbai</h3>
+                <div class="from">From New Delhi</div>
+                <div class="price">₹4,500 <small style="color:#888;font-weight:400;">onwards</small></div>
+            </div>
+        </div>
+        <div class="dest-card" onclick="quickSearch('Mumbai','Goa')">
+            <div class="dest-img" style="background:linear-gradient(135deg,#48dbfb,#0abde3);">🏖️</div>
+            <div class="dest-info">
+                <h3>Goa</h3>
+                <div class="from">From Mumbai</div>
+                <div class="price">₹3,200 <small style="color:#888;font-weight:400;">onwards</small></div>
+            </div>
+        </div>
+        <div class="dest-card" onclick="quickSearch('New Delhi','Dubai')">
+            <div class="dest-img" style="background:linear-gradient(135deg,#ffd32a,#ff9f43);">🏙️</div>
+            <div class="dest-info">
+                <h3>Dubai</h3>
+                <div class="from">From New Delhi</div>
+                <div class="price">₹18,000 <small style="color:#888;font-weight:400;">onwards</small></div>
+            </div>
+        </div>
+        <div class="dest-card" onclick="quickSearch('Mumbai','London')">
+            <div class="dest-img" style="background:linear-gradient(135deg,#a29bfe,#6c5ce7);">🎡</div>
+            <div class="dest-info">
+                <h3>London</h3>
+                <div class="from">From Mumbai</div>
+                <div class="price">₹45,000 <small style="color:#888;font-weight:400;">onwards</small></div>
+            </div>
+        </div>
+        <div class="dest-card" onclick="quickSearch('New Delhi','Singapore')">
+            <div class="dest-img" style="background:linear-gradient(135deg,#55efc4,#00b894);">🦁</div>
+            <div class="dest-info">
+                <h3>Singapore</h3>
+                <div class="from">From New Delhi</div>
+                <div class="price">₹22,000 <small style="color:#888;font-weight:400;">onwards</small></div>
+            </div>
+        </div>
+        <div class="dest-card" onclick="quickSearch('New Delhi','Bangalore')">
+            <div class="dest-img" style="background:linear-gradient(135deg,#fd79a8,#e84393);">🌸</div>
+            <div class="dest-info">
+                <h3>Bangalore</h3>
+                <div class="from">From New Delhi</div>
+                <div class="price">₹5,200 <small style="color:#888;font-weight:400;">onwards</small></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- OFFERS -->
+<section class="section" id="offers">
+    <h2 class="section-title">🎁 Exclusive Offers</h2>
+    <p class="section-sub">Save big on your next trip</p>
+    <div class="offers-grid">
+        <div class="offer-card blue">
+            <h3>Summer Sale</h3>
+            <p>Get 20% off on all domestic flights this summer season</p>
+            <div class="code">SUMMER20</div>
+        </div>
+        <div class="offer-card purple">
+            <h3>First Flight</h3>
+            <p>Flat ₹500 off on your very first booking with SkyBook AI</p>
+            <div class="code">FIRST500</div>
+        </div>
+        <div class="offer-card green">
+            <h3>International Deal</h3>
+            <p>15% off on all international flights — explore the world</p>
+            <div class="code">INTL15</div>
+        </div>
+        <div class="offer-card orange">
+            <h3>Weekend Getaway</h3>
+            <p>₹1000 off on weekend bookings — escape the routine</p>
+            <div class="code">WEEKEND1000</div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" style="background:#f8f9ff;">
+    <h2 class="section-title">⚡ Why SkyBook AI?</h2>
+    <p class="section-sub">Everything you need for a seamless travel experience</p>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="icon">🤖</div>
+            <h3>AI Seat Picker</h3>
+            <p>Smart recommendations for the best seat based on your preferences</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">⚡</div>
+            <h3>Instant Booking</h3>
+            <p>Book in under 3 minutes with our streamlined checkout process</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">🎫</div>
+            <h3>E-Ticket & QR</h3>
+            <p>Instant digital ticket with QR code — no printing needed</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">💰</div>
+            <h3>Best Price Guarantee</h3>
+            <p>We match any lower price you find within 24 hours of booking</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">🔒</div>
+            <h3>Secure Payments</h3>
+            <p>256-bit SSL encryption on all transactions — your data is safe</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">📱</div>
+            <h3>Mobile Ready</h3>
+            <p>Fully responsive — book from any device, anywhere, anytime</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-content">
+        <div>
+            <h3>✈️ SkyBook AI</h3>
+            <p style="color:rgba(255,255,255,.7);margin-top:.5rem;">Your AI-powered flight booking companion. Travel smarter, not harder.</p>
+        </div>
+        <div>
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="search-flight.php">Search Flights</a></li>
+                <li><a href="login.php">My Bookings</a></li>
+                <li><a href="#offers">Offers</a></li>
+                <li><a href="#destinations">Destinations</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Support</h3>
+            <ul>
+                <li><a href="#">Help Center</a></li>
+                <li><a href="#">Cancellation Policy</a></li>
+                <li><a href="#">Baggage Policy</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Contact</h3>
+            <p style="color:rgba(255,255,255,.7);">📧 support@skybook.ai</p>
+            <p style="color:rgba(255,255,255,.7);">📞 1800-SKY-BOOK</p>
+            <p style="color:rgba(255,255,255,.7);">🕐 24/7 Support</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 SkyBook AI. All rights reserved. | Built with ❤️ for travelers</p>
+    </div>
+</footer>
+
+<!-- DARK MODE TOGGLE -->
+<button class="dark-mode-toggle" id="darkModeToggle" title="Toggle Dark Mode">🌙</button>
+
+<!-- CHATBOT -->
+<button id="chatbotToggle" title="Chat with SkyBot">💬</button>
+<div id="chatbotWindow">
+    <div class="chatbot-header">
+        <h4>🤖 SkyBot — AI Assistant</h4>
+        <button id="chatbotClose">✕</button>
+    </div>
+    <div id="chatMessages">
+        <div class="chat-message bot">
+            <div class="chat-bubble">👋 Hi! I'm SkyBot. Ask me anything about flights, bookings, baggage, or offers!</div>
+        </div>
+    </div>
+    <div class="chatbot-input">
+        <input type="text" id="chatInput" placeholder="Type a message...">
+        <button id="chatSend">➤</button>
+    </div>
+</div>
+
+<script src="js/script.js"></script>
+<script>
+    // Quick search from destination cards
+    function quickSearch(from, to) {
+        document.getElementById('origin').value = from;
+        document.getElementById('destination').value = to;
+        const today = new Date();
+        today.setDate(today.getDate() + 7);
+        document.getElementById('departure_date').value = today.toISOString().split('T')[0];
+        document.querySelector('.hero').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('mainNav');
+        nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Set min date for departure
+    document.getElementById('departure_date').min = new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
